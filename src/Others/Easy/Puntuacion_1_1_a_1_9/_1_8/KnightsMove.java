@@ -1,20 +1,10 @@
 package Others.Easy.Puntuacion_1_1_a_1_9._1_8;
 
 import java.util.ArrayList;
-import java.util.PriorityQueue;
+import java.util.Collections;
 import java.util.Scanner;
 
 public class KnightsMove {
-
-    public static class Casilla {
-        int fila;
-        int columna;
-
-        Casilla(int fila, int columna) {
-            this.fila=fila;
-            this.columna = columna;
-        }
-    }
 
     public static void main(String[] args) {
         // Inicializamos Scanner para leer la entrada estándar
@@ -29,55 +19,24 @@ public class KnightsMove {
         int fila = filaCasilla(casillaInicial);
         int columna = columnaCasilla(casillaInicial);
 
+        ArrayList<String> lista = new ArrayList<>();
 
-            pq.add(nc);
-            tablero[nc.fila][nc.columna] = nc.numSaltos;
+        for (int i=0; i<saltos.length; i++) {
+            int nFila = fila + saltos[i][0];
+            int nColumna = columna + saltos[i][1];
 
-            while (!pq.isEmpty()) {
-
-                Casilla c = pq.poll();
-
-                for (int[] d : saltos) {
-                    int nuevaFila = c.fila + d[0];
-                    int nuevaCol = c.columna + d[1];
-
-                    if (nuevaFila >= 0 && nuevaFila <8 && nuevaCol >=0 && nuevaCol < 8) {
-                        if (tablero[nuevaFila][nuevaCol] > c.numSaltos+1 || tablero[nuevaFila][nuevaCol] == -1) {
-                            tablero[nuevaFila][nuevaCol] = c.numSaltos+1;
-                            pq.add( new Casilla(nuevaFila, nuevaCol, c.numSaltos+1));
-                        }
-                    }
-
-                }
-
+            if (nFila >=0 && nFila <8 && nColumna >=0 && nColumna < 8) {
+                lista.add ( casillaColumna(nColumna) + casillaFila(nFila));
             }
-
-            // Buscar las casillas más alejadas
-            int masAlejada = -1;
-            ArrayList<Casilla> lista = new ArrayList<>();
-            for (int i=0; i<8; i++) {
-                for (int j=0; j<8; j++) {
-                    if (tablero[i][j] > masAlejada) {
-                        lista.clear();
-                        masAlejada = tablero[i][j];
-                        lista.add( new Casilla(i,j,tablero[i][j]));
-                    } else if (tablero[i][j] == masAlejada) {
-                        lista.add( new Casilla(i,j,tablero[i][j]));
-                    }
-                }
-            }
-
-            // Mostrar el resultado
-            System.out.print(lista.get(0).numSaltos);
-            for (Casilla c : lista) {
-                System.out.print(" " + casillaColumna(c.columna) + casillaFila(c.fila));
-            }
-            System.out.println();
-
-
-
-
         }
+
+        Collections.sort(lista);
+
+        //Imprimir resultado
+        for (String s : lista) {
+            System.out.println(s);
+        }
+
 
     }
 
